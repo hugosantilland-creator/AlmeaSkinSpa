@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALMÉA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ALMÉA · Pestaña HTML de CodePen (sin html/head/body).
+En Settings > HTML > "Stuff for <head>" pega:
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+El index.html del paquete Netlify ya lo incluye.
+Los textos y datos se EDITAN en CONFIG (pestaña JS). -->
+<canvas id="polvo" aria-hidden="true"></canvas>
+<header>
+  <a href="#inicio" class="marca">
+    <span id="logo"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 52 29 6l18 46M5 39C20 24 40 34 46 40M38 50q4-16 14-22-1 12-12 14"/></svg></span>
+    <span data-c="nombre">ALMÉA</span>
+  </a>
+  <nav><a href="#equipo">Equipo</a><a href="#servicios">Servicios</a><a href="#galeria">Galería</a><a href="#faq">Preguntas</a><a href="#ubicacion">Ubicación</a></nav>
+  <button class="btn" data-vip data-c="textos.vip"></button>
+</header>
+<main>
+  <section id="inicio" class="hero">
+    <div>
+      <p data-c="estatus"></p>
+      <h1 data-c="eslogan"></h1>
+      <p data-c="intro"></p>
+      <button class="btn" data-vip data-c="textos.unirme"></button>
+      <a class="btn linea" href="#servicios" data-c="textos.ver"></a>
+    </div>
+    <div class="collage"><figure class="arco shot" id="heroFoto"></figure><figure class="burbuja shot" id="heroMini"></figure></div>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+  <section id="equipo" class="oscuro">
+    <h2 data-c="equipo.titulo"></h2>
+    <p data-c="equipo.texto"></p>
+    <div class="pilares" id="pilares"></div>
+  </section>
+
+  <section id="momentos"><h2>Un vistazo a lo que viene</h2><p>Toca una imagen para verla completa.</p><div class="carrusel"><div id="posts"></div></div></section>
+
+  <section id="servicios">
+    <h2>Lo que estamos preparando</h2>
+    <div id="filtros" role="group" aria-label="Filtrar servicios"></div>
+    <div id="lista" aria-live="polite"></div>
+  </section>
+
+  <section id="galeria" class="suave">
+    <h2>Mirada: antes y después</h2>
+    <p data-c="galeria.nota"></p>
+    <div class="fotos" id="fotos"></div>
+  </section>
+
+  <section id="resenas">
+    <h2>Comunidad</h2>
+    <div class="pilares" id="opiniones"></div>
+  </section>
+
+  <section id="faq" class="suave"><h2>Preguntas frecuentes</h2><div id="preguntas"></div></section>
+
+  <section id="ubicacion" class="oscuro">
+    <h2 data-c="ciudad"></h2>
+    <p data-c="direccion"></p>
+    <div id="mapa"></div>
+    <p class="redes"><a class="btn wa" data-wa target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn linea" id="comoLlegar" target="_blank" rel="noopener">Cómo llegar en Google Maps</a></p>
+    <p class="redes"><a id="ig" target="_blank" rel="noopener">Instagram</a><a id="fb" target="_blank" rel="noopener">Facebook</a><button id="verAviso">Aviso de privacidad</button></p>
+  </section>
+</main>
+<a class="btn wa flota" data-wa target="_blank" rel="noopener">WhatsApp</a>
+
+<dialog id="vip" class="drawer" aria-label="Lista VIP">
+  <button class="x" data-cerrar aria-label="Cerrar">×</button>
+  <h2>Lista VIP 2027</h2>
+  <label>Tu nombre<input id="nombre" autocomplete="name"></label>
+  <label>Me interesa<select id="interes"></select></label>
+  <label>Tu mensaje<textarea id="mensaje" rows="6"></textarea></label>
+  <button class="btn" id="enviar"></button>
+  <button class="btn linea" id="copiar">Copiar mensaje</button>
+  <p id="estado" role="status"></p>
+</dialog>
+<dialog id="aviso" aria-label="Aviso de privacidad"><button class="x" data-cerrar aria-label="Cerrar">×</button><h2>Aviso de privacidad</h2><p data-c="aviso"></p></dialog>
+<dialog id="luz" aria-label="Foto ampliada"><button class="x" data-cerrar aria-label="Cerrar">×</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>
